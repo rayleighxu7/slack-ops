@@ -180,7 +180,12 @@ def main(argv):
         return 2
 
     dead, used, failed = set(), set(), []
-    for char, name in plan:
+    for i, (char, name) in enumerate(plan):
+        if i:
+            # Slack keeps reaction order at whole-second precision and shows
+            # same-second reactions alphabetically; space them out so display
+            # order survives a client re-fetch.
+            time.sleep(1)
         # replan this character if an earlier failure consumed its variant
         if name in dead or name in used:
             try:
